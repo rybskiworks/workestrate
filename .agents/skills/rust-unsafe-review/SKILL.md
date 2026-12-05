@@ -12,9 +12,9 @@ description: |
 # Rust Unsafe Review
 
 Operational guidance for reviewing/writing `unsafe` Rust. Distilled from
-[`docs/rust/unsafe-security.md`](../../../../docs/rust/unsafe-security.md) (UB
+[`docs/rust/unsafe-security.md`](../../../docs/rust/unsafe-security.md) (UB
 catalog, FFI, Send/Sync, transmute, Miri) and
-[`docs/rust/types-traits-generics.md`](../../../../docs/rust/types-traits-generics.md)
+[`docs/rust/types-traits-generics.md`](../../../docs/rust/types-traits-generics.md)
 (PhantomData variance, derives). Upstream source URLs live inline in those docs
 — link to the docs, not upstream.
 
@@ -196,5 +196,5 @@ networking and does NOT prove absence of UB. It is **unsound** to validate with
 
 ## References
 
-- [`docs/rust/unsafe-security.md`](../../../../docs/rust/unsafe-security.md) — full UB catalog, FFI/ABI, Send/Sync, transmute, MaybeUninit, atomics, Pin, Miri/sanitizer details, examples, upstream source URLs.
-- [`docs/rust/types-traits-generics.md`](../../../../docs/rust/types-traits-generics.md) — `PhantomData` variance markers (covariant `PhantomData<T>` vs safe default `PhantomData<fn() -> T>`), derive whitelist, `Copy`/`Drop` constraints.
+- [`docs/rust/unsafe-security.md`](../../../docs/rust/unsafe-security.md) — full UB catalog, FFI/ABI, Send/Sync, transmute, MaybeUninit, atomics, Pin, Miri/sanitizer details, examples, upstream source URLs.
+- [`docs/rust/types-traits-generics.md`](../../../docs/rust/types-traits-generics.md) — `PhantomData` variance markers (covariant `PhantomData<T>` vs safe default `PhantomData<fn() -> T>`), derive whitelist, `Copy`/`Drop` constraints.

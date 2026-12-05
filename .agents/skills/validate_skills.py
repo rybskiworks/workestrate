@@ -32,6 +32,20 @@ SCHEME_RE = re.compile(r"^(https?:|mailto:|#)")
 TRIGGER_RE = re.compile(r"\b(use|load|invoke|apply|reach)\b[^.]{0,80}?\b(for|when|as|after|before|only)\b", re.I)
 
 
+FENCE_RE = re.compile(r"^\s*(```|~~~).*?^\s*\1\s*$", re.M | re.S)
+INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
+
+
+def strip_code(text: str) -> str:
+    """Drop fenced blocks and inline code spans before scanning for links.
+
+    Documentation skills show link syntax as examples inside fences or
+    backticks; those targets are not meant to resolve. Scanning them produces
+    warnings that hide real broken links.
+    """
+    return INLINE_CODE_RE.sub("", FENCE_RE.sub("", text))
+
+
 def parse_frontmatter(text: str) -> str | None:
     if not text.startswith("---"):
         return None
@@ -89,7 +103,7 @@ def validate(ROOT: str) -> dict[str, list[str]]:
         if len([ln for ln in body.splitlines() if ln.strip()]) < 5:
             errors.append(f"{skill}: body is too short to be useful")
 
-        for link in LINK_RE.findall(text):
+        for link in LINK_RE.findall(strip_code(text)):
             target = link.strip()
             if not target or SCHEME_RE.match(target):
                 continue
